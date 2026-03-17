@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>Snap Mart</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f5f5f5;
+            text-align: center;
+        }
+
+        h1 {
+            background: #333;
+            color: white;
+            padding: 15px;
+        }
+
+        .products {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .product {
+            background: white;
+            padding: 15px;
+            margin: 10px;
+            border-radius: 10px;
+            width: 200px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+
+        .product img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        button {
+            margin-top: 10px;
+            padding: 8px;
+            background: green;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: darkgreen;
+        }
+
+        .cart {
+            margin-top: 20px;
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            display: inline-block;
+            width: 300px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            margin: 5px 0;
+        }
+
+        .delete {
+            background: red;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🛒 Snap Mart</h1>
+
+    <div class="products">
+
+        <div class="product">
+            <img src="https://via.placeholder.com/200" alt="">
+            <h3>منتج 1</h3>
+            <p>10$</p>
+            <button onclick="addToCart('منتج 1',10)">شراء</button>
+        </div>
+
+        <div class="product">
+            <img src="https://via.placeholder.com/200" alt="">
+            <h3>منتج 2</h3>
+            <p>20$</p>
+            <button onclick="addToCart('منتج 2',20)">شراء</button>
+        </div>
+
+        <div class="product">
+            <img src="https://via.placeholder.com/200" alt="">
+            <h3>منتج 3</h3>
+            <p>30$</p>
+            <button onclick="addToCart('منتج 3',30)">شراء</button>
+        </div>
+
+    </div>
+
+    <div class="cart">
+        <h2>🧾 السلة</h2>
+        <div id="cartItems"></div>
+        <p>المجموع: <span id="total">0</span>$</p>
+        <button onclick="checkout()">💳 إتمام الشراء</button>
+    </div>
+
+    <script>
+        let total = 0;
+        let cart = [];
+
+        function addToCart(name, price) {
+            cart.push({name, price});
+            total += price;
+            updateCart();
+        }
+
+        function updateCart() {
+            let cartDiv = document.getElementById("cartItems");
+            cartDiv.innerHTML = "";
+
+            cart.forEach((item, index) => {
+                cartDiv.innerHTML += 
+                    <div class="cart-item">
+                        ${item.name} - ${item.price}$
+                        <button class="delete" onclick="removeItem(${index})">حذف</button>
+                    </div>
+                ;
+            });
+
+            document.getElementById("total").innerHTML = total;
+        }
+
+        function removeItem(index) {
+            total -= cart[index].price;
+            cart.splice(index,1);
+            updateCart();
+        }
+
+        function checkout() {
+            alert("✅ تم الشراء! شكراً لك");
+            cart = [];
+            total = 0;
+            updateCart();
+        }
+    </script>
+
+</body>
+</html>
